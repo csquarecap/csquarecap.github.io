@@ -5,15 +5,15 @@
 
 Needs Google Chrome installed and Pillow (pip install pillow). Run build.py afterwards.
 """
-import subprocess, tempfile, time
+import os, subprocess, tempfile, time
 from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).parent
 A = ROOT / "src" / "assets"
 LOGO = ROOT.parent / "logo"
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-NAVY, MIST = "#13233a", "#a9b6c7"
+CHROME = os.environ.get("CHROME") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+NAVY, MIST, ORANGE = "#13233a", "#a9b6c7", "#ff4b1f"
 N = 30  # number of portfolio companies shown on the share image
 
 P = "M300 0H100A100 100 0 0 0 0 100V204A100 100 0 0 0 100 304H300V249H100A45 45 0 0 1 55 204V100A45 45 0 0 1 100 55H300Z"
@@ -24,8 +24,9 @@ def mark(fill, extra=""):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 304" fill="{fill}" {extra}><path d="{P}"/>{SQ}</svg>'
 
 
-FONTS = f"""@font-face{{font-family:"Libre Caslon Text";src:url("file://{A}/fonts/libre-caslon-text.woff2")}}
-@font-face{{font-family:"Inter";src:url("file://{A}/fonts/inter.woff2");font-weight:400 600}}
+FONTS = f"""@font-face{{font-family:"Libre Caslon Text";src:url("file://{ROOT}/logo-fonts/libre-caslon-text.woff2")}}
+@font-face{{font-family:"Inter";src:url("file://{ROOT}/logo-fonts/inter.woff2");font-weight:400 600}}
+@font-face{{font-family:"Schibsted Grotesk";src:url("file://{A}/fonts/schibsted-grotesk.woff2");font-weight:400 900}}
 html,body{{margin:0;padding:0;overflow:hidden}}"""
 
 
@@ -36,7 +37,7 @@ def shot(html, out, w, h, scale=1):
         page.write_text(f"<!doctype html><meta charset='utf-8'><style>{FONTS}</style>{html}", encoding="utf-8")
         raw = Path(tmp) / "raw.png"
         # Chrome does not always quit by itself after the screenshot: wait for the file, then stop it
-        proc = subprocess.Popen([CHROME, "--headless", "--disable-gpu", "--hide-scrollbars", "--no-first-run", f"--user-data-dir={tmp}/profile",
+        proc = subprocess.Popen([CHROME, "--headless", "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--no-first-run", f"--user-data-dir={tmp}/profile",
                                  f"--force-device-scale-factor={scale}", f"--window-size={max(w, 500)},{h + 200}", "--default-background-color=00000000",
                                  "--virtual-time-budget=3000", f"--screenshot={raw}", page.as_uri()],
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -72,29 +73,25 @@ def horizontal(color, sub):
 <div style="font:600 50px/1 Inter;letter-spacing:.26em;margin-top:26px;color:{sub}">CAPITAL</div></div></div>"""
 
 
+# share images: title, line below
 OG = {
-    "index": ("Smart Capital", "from Builders", "Family office backing B2B technology and AI founders, pre-seed to Series A"),
-    "portfolio": ("Portfolio", "Companies", f"{N} B2B technology and AI companies"),
-    "our-team": ("Meet the", "Team", "Founders, operators and industry veterans"),
-    "contact": ("Let's Build", "Together", "contact@csquarecap.com, Paris, investing globally"),
+    "index": ("Smart Capital from Builders", "Family office backing B2B technology and AI founders, pre-seed to Series A"),
+    "portfolio": (f"{N} Companies Backed", "B2B technology and AI companies"),
+    "our-team": ("Meet the Team", "Founders, operators and industry veterans"),
+    "contact": ("Let's Build Together", "contact@csquarecap.com"),
+    "fr-index": ("Un family office d’entrepreneurs", "Startups B2B et IA, du pre-seed à la série A"),
+    "fr-portfolio": (f"{N} participations", "Startups B2B et IA"),
+    "fr-our-team": ("L’équipe", "Des entrepreneurs et des dirigeants"),
+    "fr-contact": ("Présentez-nous votre projet", "contact@csquarecap.com"),
 }
 
 
-OG_FR = {
-    "fr-index": ("Des entrepreneurs", "qui investissent", "Family office aux côtés des fondateurs de la tech B2B et de l’IA, du pre-seed à la série A"),
-    "fr-portfolio": ("Notre", "portfolio", f"{N} entreprises de la tech B2B et de l’IA"),
-    "fr-our-team": ("Notre", "équipe", "Des fondateurs et des dirigeants"),
-    "fr-contact": ("Parlons", "de votre projet", "contact@csquarecap.com, Paris"),
-}
-
-
-def og_html(l1, l2, sub):
-    return f"""<div style="width:1200px;height:630px;background:{NAVY};color:#fff;position:relative;overflow:hidden;font-family:Inter">
-<svg style="position:absolute;right:-40px;bottom:-70px;width:520px" viewBox="-2 -2 304 308"><path d="{P}" fill="none" stroke="#3c5576" stroke-width="2"/><rect x="204" y="104" width="96" height="96" fill="#1c3150"/></svg>
-<div style="position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:18px">{mark('#fff', 'style="width:44px"')}
-<div><div style="font:400 32px/1 'Libre Caslon Text'">C Square</div><div style="font:500 13px/1 Inter;letter-spacing:.24em;color:{MIST};margin-top:7px">CAPITAL</div></div></div>
-<div style="position:absolute;left:80px;top:205px;font:400 96px/1.04 'Libre Caslon Text';letter-spacing:-.015em">{l1}<br><span style="color:{MIST}">{l2}</span></div>
-<div style="position:absolute;left:80px;bottom:72px;font-size:26px;color:#d3dbe5;max-width:700px">{sub}</div></div>"""
+def og_html(title, sub):
+    return f"""<div style="width:1200px;height:630px;background:#fff;color:{NAVY};position:relative;overflow:hidden;font-family:'Schibsted Grotesk'">
+<svg style="position:absolute;right:80px;top:150px;width:326px" viewBox="0 0 300 304"><path d="{P}" fill="{NAVY}"/><rect x="204" y="104" width="96" height="96" fill="{ORANGE}"/></svg>
+<div style="position:absolute;left:80px;top:72px;font-size:34px;font-weight:700;letter-spacing:-.03em">C Square Capital</div>
+<div style="position:absolute;left:80px;bottom:72px;width:640px"><div style="font-size:84px;line-height:1;font-weight:700;letter-spacing:-.045em">{title}</div>
+<div style="margin-top:28px;font-size:28px;line-height:1.35">{sub}</div></div></div>"""
 
 
 def main():
@@ -103,7 +100,7 @@ def main():
     (A / "favicon.svg").write_text(icon_svg(12))
     for size, name, rx in [(32, "favicon-32.png", 12), (180, "apple-touch-icon.png", 0), (512, "logo-512.png", 0)]:
         shot(icon_svg(rx).replace("<svg ", f'<svg width="{size}" height="{size}" style="display:block" '), A / name, size, size)
-    for k, v in {**OG, **OG_FR}.items():
+    for k, v in OG.items():
         shot(og_html(*v), A / "og" / f"{k}.png", 1200, 630)
 
     shot(stacked("#fff", MIST, NAVY), LOGO / "c-square-capital-logo-navy-background.png", 1024, 1024)
