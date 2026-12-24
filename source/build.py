@@ -362,31 +362,49 @@ def cta():
 # =====================================================================
 # HOME PAGE MOSAIC: the logos form the C of the C Square mark and move along it
 # =====================================================================
-# 7 rows of 6 cells. The path goes around the outer lane of the C, then back along the inner one: a closed loop.
-MOSAIC = ([(1, c) for c in range(6, 0, -1)] + [(r, 1) for r in range(2, 8)] + [(7, c) for c in range(2, 7)]
-          + [(6, c) for c in range(6, 1, -1)] + [(r, 2) for r in range(5, 1, -1)] + [(2, c) for c in range(3, 7)])
 STEP = 3  # seconds a logo spends on each cell
 
 
-def cell(r, c):
-    return f"transform:translate({(c - 1) * 100}%,{(r - 1) * 100}%)"
+def c_path(cols, rows):
+    """Cells of a C two cells thick: around the outer lane, then back along the inner one, so that the path is a loop."""
+    return ([(1, c) for c in range(cols, 0, -1)] + [(r, 1) for r in range(2, rows + 1)] + [(rows, c) for c in range(2, cols + 1)]
+            + [(rows - 1, c) for c in range(cols, 1, -1)] + [(r, 2) for r in range(rows - 2, 1, -1)] + [(2, c) for c in range(3, cols + 1)])
+
+
+def c_size(n):
+    """The largest C that n logos can fill: 6 x 7 (30 cells), 7 x 8 (36), 8 x 9 (42)..."""
+    cols = 6
+    while len(c_path(cols + 1, cols + 2)) <= n:
+        cols += 1
+    return cols, cols + 1
+
+
+COLS, ROWS = c_size(N)
+MOSAIC = c_path(COLS, ROWS)
+# with more logos than cells, the others wait, hidden, at the entrance of the C and come in one after the other
+SLOTS = [(cell, True) for cell in MOSAIC] + [(MOSAIC[0], False)] * (N - len(MOSAIC))
+
+
+def place(cell, visible=True):
+    r, c = cell
+    return f"transform:translate({(c - 1) * 100}%,{(r - 1) * 100}%)" + (";opacity:1;visibility:visible" if visible else ";opacity:0;visibility:hidden")
 
 
 def mosaic_css():
     """One animation shared by all the logos: each one starts at its own place on the path."""
-    k = len(MOSAIC)
-    if N != k:
-        raise SystemExit(f"The C on the home page has {k} cells and the portfolio {N} companies: adapt MOSAIC in build.py")
-    steps = "".join(f"{i / k * 100:.3f}%,{(i + .72) / k * 100:.3f}%{{{cell(*rc)}}}" for i, rc in enumerate(MOSAIC))
-    return f"<style>@keyframes along-c{{{steps}100%{{{cell(*MOSAIC[0])}}}}}.mosaic a{{animation:along-c {k * STEP}s linear infinite}}</style>\n"
+    k = len(SLOTS)
+    steps = "".join(f"{i / k * 100:.3f}%,{(i + .72) / k * 100:.3f}%{{{place(*s)}}}" for i, s in enumerate(SLOTS))
+    return (f"<style>.mosaic{{--cols:{COLS};--rows:{ROWS}}}@keyframes along-c{{{steps}100%{{{place(*SLOTS[0])}}}}}"
+            f".mosaic a{{animation:along-c {k * STEP}s linear infinite}}</style>\n")
 
 
 def mosaic():
-    tiles = "".join(f'<i style="{cell(*rc)}"></i>' for rc in MOSAIC)
+    corners = {(1, 1): ' class="top"', (ROWS, 1): ' class="bottom"'}
+    tiles = "".join(f'<i{corners.get(cell, "")} style="{place(cell)}"></i>' for cell in MOSAIC)
     logos = "".join(
-        f'<a href="{url}" target="_blank" rel="noopener" aria-label="{escape(name)}" data-d="{escape(_(desc))}" style="{cell(*rc)};animation-delay:-{i * STEP}s">'
+        f'<a href="{url}" target="_blank" rel="noopener" aria-label="{escape(name)}" data-d="{escape(_(desc))}" style="{place(*slot)};animation-delay:-{i * STEP}s">'
         f'<img src="assets/logos/{slug(name)}.webp" alt="" width="320" height="320"></a>'
-        for i, ((name, _s, desc, url), rc) in enumerate(zip(PORTFOLIO, MOSAIC)))
+        for i, ((name, _s, desc, url), slot) in enumerate(zip(PORTFOLIO, SLOTS)))
     return f"""<div class="mosaic"><div aria-hidden="true">{tiles}</div>{logos}<b class="square" aria-hidden="true"></b><p class="caption" aria-hidden="true"><strong></strong><span></span></p></div>
 <script>(function(){{var m=document.querySelector('.mosaic'),c=m.querySelector('.caption');function set(a){{c.firstChild.textContent=a?a.getAttribute('aria-label'):'';c.lastChild.textContent=a?a.dataset.d:''}}
 ['mouseover','focusin'].forEach(function(e){{m.addEventListener(e,function(x){{var a=x.target.closest('a');if(a)set(a)}})}});m.addEventListener('mouseleave',function(){{set()}});m.addEventListener('focusout',function(){{set()}})}})()</script>"""
