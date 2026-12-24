@@ -23,7 +23,7 @@ Le domaine est chez Squarespace Domains (DNS, puis DNS Settings) :
   2. Soumettez `https://csquarecap.com/sitemap.xml`.
   3. Demandez l'indexation de la page d'accueil.
 - **Test des aperçus de partage** : collez le lien dans le LinkedIn Post Inspector (linkedin.com/post-inspector) pour forcer LinkedIn à rafraîchir l'aperçu.
-- **Mesure d'audience** : aucune par défaut. Pour compter les visites sans cookies (donc sans bandeau), créez le site dans Cloudflare Web Analytics et collez son token dans `ANALYTICS_TOKEN` (`source/build.py`).
+- **Mesure d'audience** : Cloudflare Web Analytics, sans cookies (donc sans bandeau). Les visites se consultent dans le compte Cloudflare de C Square, rubrique Web analytics. Le token public est dans `ANALYTICS_TOKEN` (`source/build.py`) ; le vider coupe la mesure et adapte les mentions légales.
 
 ## Modifier le site
 
