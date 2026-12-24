@@ -18,7 +18,7 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else "prod"
 OUT = ROOT / "preview" if MODE == "preview" else ROOT.parent / "site"
 SITE = "https://csquarecap.com"
 # Cloudflare Web Analytics token (measures visits without cookies, so no consent banner). Empty: no measurement
-ANALYTICS_TOKEN = ""
+ANALYTICS_TOKEN = "ebf6f442baa740a5bef7aabfca0fbd98"
 LINKEDIN = "https://www.linkedin.com/company/csquarecap/"
 EMAIL = "contact@csquarecap.com"
 
@@ -240,7 +240,7 @@ def org_jsonld():
 def analytics():
     if not ANALYTICS_TOKEN or MODE == "preview":
         return ""
-    return f"""\n<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{ANALYTICS_TOKEN}"}}'></script>"""
+    return f"""\n<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{ANALYTICS_TOKEN}"}}'></script>"""
 
 
 def french_redirect(page):
