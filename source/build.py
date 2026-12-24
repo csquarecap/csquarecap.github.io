@@ -197,8 +197,13 @@ def slug(name):
     return name.lower().replace(" ", "-")
 
 
+def asset_version(file):
+    """Short fingerprint of a file in src/assets: added to its URL, it makes browsers reload the file when it changes."""
+    return hashlib.md5((ROOT / "src" / "assets" / file).read_bytes()).hexdigest()[:8]
+
+
 def css_version():
-    return hashlib.md5((ROOT / "src" / "assets" / "site.css").read_bytes()).hexdigest()[:8]
+    return asset_version("site.css")
 
 
 def team_people():
@@ -640,6 +645,7 @@ def build_pages(lang):
         for words in ["C Square Capital", "série A", "Series A"]:
             body = re.sub(f">[^<]*{words}[^<]*<", lambda m: m[0].replace(words, words.replace(" ", "\u00a0")), body)
         html = f"{top}<body>{body}"
+        html = re.sub(r'src="assets/([^"?]+\.webp)"', lambda m: f'src="assets/{m[1]}?v={asset_version(m[1])}"', html)
         if MODE != "preview":  # root-relative asset paths so every URL (incl. 404s) resolves
             html = html.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
         else:  # preview: home page body-only (the preview host adds its own document shell)
