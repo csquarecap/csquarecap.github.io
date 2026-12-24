@@ -7,6 +7,7 @@
 Edit the CONTENT section below to update the site, and its French text in fr.py, then rebuild.
 """
 import hashlib, json, re, shutil, sys
+from collections import Counter
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -29,38 +30,38 @@ HOST = "GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco
 # =====================================================================
 # CONTENT
 # =====================================================================
-# (name, sector, description, website). Logo: logos-src/<slug>.png then run make_logos.py
+# (name, sector, description, website). Sectors feed the filter: reuse an existing one when possible. Logo: logos-src/<slug>.png then run make_logos.py
 PORTFOLIO = [
-    ("Amera", "Healthcare", "Automating claims processing workflows for health insurance payers", "https://amerahealthsolutions.com/"),
-    ("Andco", "Legal", "Agentic case workup for personal injury firms", "https://useandco.com"),
-    ("Args", "Developer Tools", "Open-source GitHub alternative in Rust for OSS maintainers", "https://args.io"),
-    ("Arzana", "Manufacturing", "Autonomous ERP for US manufacturers", "https://arzana.com"),
-    ("Autoresearch", "AI Infrastructure", "Autoresearch-as-a-service for AI model optimization", "https://autoresearch.inc"),
-    ("b-12", "Life Sciences", "AI powered automation for labs", "https://b12-labs.com/"),
-    ("Booko", "Pricing", "Dynamic pricing software for service businesses", "https://bookoapp.com"),
-    ("Bravi", "Home Services", "Automating communications for home services companies", "https://www.bravi.app/"),
-    ("Brickwise", "Real Estate", "AI property manager for landlords and estate agents", "https://www.brickwiseai.com"),
-    ("Caution", "Infrastructure", "Verifiable / confidential compute platform (open-core)", "https://caution.co"),
-    ("CharacterQuilt", "Marketing", "Computer-use agents for enterprise marketing stacks", "https://characterquilt.com"),
-    ("ClaimKit", "Professional Services", "AI-native professional services agency", "https://claimkit.co"),
-    ("EffiGov", "Government", "Voice AI for local government", "https://www.effigov.com/"),
-    ("Elimentary", "Fintech", "AI operations for private & structured credit", "https://www.elimentary.com"),
-    ("GatherHQ", "Marketing", "An API for how buyers think", "https://www.gatherhq.com"),
-    ("InstaAgent", "Marketing", "AI-native marketing agency for performance creative", "https://instaagent.com"),
-    ("Jinko", "Travel", "Travel search & booking infrastructure for AI agents", "https://gojinko.com"),
-    ("Karumi", "Sales", "AI-powered product demos", "https://www.karumi.ai/"),
-    ("Koyal", "Media", "Personalized audio-to-video filmmaking platform", "https://koyal.ai"),
-    ("LunaBill", "Healthcare", "Automating calls for healthcare billing teams", "https://lunabill.com/"),
-    ("Mantle", "Robotics", "The pit crew for deployed machines and robots", "https://www.mantlemachines.com"),
-    ("Metorial", "AI Infrastructure", "The open-source MCP integration platform for agentic AI", "https://metorial.com"),
-    ("Nebula Security", "Cybersecurity", "AI-native autonomous vulnerability discovery & patching", "https://nebusec.ai"),
-    ("Phases", "Robotics", "Robots for electronics assembly, deployed as a managed service", "https://www.phases.ai/"),
-    ("Pintours AI", "Travel", "Personalized local travel guides", "https://pintours.com"),
-    ("Rapidfolio", "Fintech", "AI compliance operations for fintechs & banks", "https://rapidfolio.com"),
-    ("Skillsync", "Developer Tools", "Publishing platform for AI agent skills", "https://skillsync.com"),
-    ("TryNearby", "Restaurants", "Managed local-creator marketing for independent restaurants", "https://trynearby.com"),
-    ("Veriad", "Productivity", "Turns any process into a step-by-step guide, then runs it", "https://www.veriad.com"),
-    ("Zaplar", "Hospitality", "AI-native operating system for hotels", "https://zaplar.com"),
+    ("Amera", "Healthcare & Life Sciences", "Automating claims processing workflows for health insurance payers", "https://amerahealthsolutions.com/"),
+    ("Andco", "Finance & Legal", "Agentic case workup for personal injury firms", "https://useandco.com"),
+    ("Args", "Software Infrastructure & Security", "Open-source GitHub alternative in Rust for OSS maintainers", "https://args.io"),
+    ("Arzana", "Industry & Robotics", "Autonomous ERP for US manufacturers", "https://arzana.com"),
+    ("Autoresearch", "Software Infrastructure & Security", "Autoresearch-as-a-service for AI model optimization", "https://autoresearch.inc"),
+    ("b-12", "Healthcare & Life Sciences", "AI powered automation for labs", "https://b12-labs.com/"),
+    ("Booko", "Real Estate, Services & Government", "Dynamic pricing software for service businesses", "https://bookoapp.com"),
+    ("Bravi", "Real Estate, Services & Government", "Automating communications for home services companies", "https://www.bravi.app/"),
+    ("Brickwise", "Real Estate, Services & Government", "AI property manager for landlords and estate agents", "https://www.brickwiseai.com"),
+    ("Caution", "Software Infrastructure & Security", "Verifiable / confidential compute platform (open-core)", "https://caution.co"),
+    ("CharacterQuilt", "Sales & Marketing", "Computer-use agents for enterprise marketing stacks", "https://characterquilt.com"),
+    ("ClaimKit", "Finance & Legal", "AI-native professional services agency", "https://claimkit.co"),
+    ("EffiGov", "Real Estate, Services & Government", "Voice AI for local government", "https://www.effigov.com/"),
+    ("Elimentary", "Finance & Legal", "AI operations for private & structured credit", "https://www.elimentary.com"),
+    ("GatherHQ", "Sales & Marketing", "An API for how buyers think", "https://www.gatherhq.com"),
+    ("InstaAgent", "Sales & Marketing", "AI-native marketing agency for performance creative", "https://instaagent.com"),
+    ("Jinko", "Travel & Hospitality", "Travel search & booking infrastructure for AI agents", "https://gojinko.com"),
+    ("Karumi", "Sales & Marketing", "AI-powered product demos", "https://www.karumi.ai/"),
+    ("Koyal", "Content & Productivity", "Personalized audio-to-video filmmaking platform", "https://koyal.ai"),
+    ("LunaBill", "Healthcare & Life Sciences", "Automating calls for healthcare billing teams", "https://lunabill.com/"),
+    ("Mantle", "Industry & Robotics", "The pit crew for deployed machines and robots", "https://www.mantlemachines.com"),
+    ("Metorial", "Software Infrastructure & Security", "The open-source MCP integration platform for agentic AI", "https://metorial.com"),
+    ("Nebula Security", "Software Infrastructure & Security", "AI-native autonomous vulnerability discovery & patching", "https://nebusec.ai"),
+    ("Phases", "Industry & Robotics", "Robots for electronics assembly, deployed as a managed service", "https://www.phases.ai/"),
+    ("Pintours AI", "Travel & Hospitality", "Personalized local travel guides", "https://pintours.com"),
+    ("Rapidfolio", "Finance & Legal", "AI compliance operations for fintechs & banks", "https://rapidfolio.com"),
+    ("Skillsync", "Software Infrastructure & Security", "Publishing platform for AI agent skills", "https://skillsync.com"),
+    ("TryNearby", "Sales & Marketing", "Managed local-creator marketing for independent restaurants", "https://trynearby.com"),
+    ("Veriad", "Content & Productivity", "Turns any process into a step-by-step guide, then runs it", "https://www.veriad.com"),
+    ("Zaplar", "Travel & Hospitality", "AI-native operating system for hotels", "https://zaplar.com"),
 ]
 
 TEAM_CHAIR = {
@@ -301,12 +302,12 @@ def head(page, extra_ld=None, extra_head=""):
 <meta name="twitter:title" content="{escape(m['title'])}">
 <meta name="twitter:description" content="{escape(m['desc'])}">
 <meta name="twitter:image" content="{og}">
-<link rel="icon" href="assets/favicon-192.png" sizes="192x192" type="image/png">
-<link rel="icon" href="assets/favicon-96.png" sizes="96x96" type="image/png">
-<link rel="icon" href="assets/favicon-48.png" sizes="48x48" type="image/png">
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/favicon-192.png?v=2" sizes="192x192" type="image/png">
+<link rel="icon" href="assets/favicon-96.png?v=2" sizes="96x96" type="image/png">
+<link rel="icon" href="assets/favicon-48.png?v=2" sizes="48x48" type="image/png">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v={css_version()}">
 {extra_head}{ld}{analytics()}
@@ -461,8 +462,9 @@ def page_index():
 </section>
 
 <section class="section section-navy" aria-labelledby="capital">
-  <h2 id="capital">{_("More Than Just Capital")}</h2>
-  <ul class="three">{cards(more)}</ul>
+  <div class="brings"><h2 id="capital">{_("More Than Just Capital")}</h2>
+  <ul>{cards(more)}</ul></div>
+  <h3 class="faces-title">{_("Our Team")}</h3>
   <ul class="faces">{faces}</ul>
   <a class="more" href="{href('our-team')}">{_("Meet the team")}</a>
 </section>
@@ -479,9 +481,13 @@ def page_index():
 
 def page_portfolio():
     def card(name, sector, desc, url):
-        return (f'  <li id="{slug(name)}"><a href="{url}" target="_blank" rel="noopener"><img src="assets/logos/{slug(name)}.webp" alt="" width="320" height="320" loading="lazy">'
+        return (f'  <li id="{slug(name)}" data-sector="{slug(sector)}"><a href="{url}" target="_blank" rel="noopener"><img src="assets/logos/{slug(name)}.webp" alt="" width="320" height="320" loading="lazy">'
                 f'<div><h2>{escape(name)}</h2><p>{escape(_(desc))}</p><span>{escape(_(sector))}</span></div></a></li>')
     items = "\n".join(card(*c) for c in PORTFOLIO)
+    count = Counter(c[1] for c in PORTFOLIO)
+    sectors = sorted(count, key=lambda sec: (-count[sec], _(sec)))
+    chips = "".join(f'<button type="button" aria-pressed="{"false" if key else "true"}" data-filter="{key}">{escape(label)} <span>{n}</span></button>'
+                    for key, label, n in [("", _("All"), N)] + [(slug(sec), _(sec), count[sec]) for sec in sectors])
     ld = {
         "@context": "https://schema.org", "@type": "ItemList", "name": _("C Square Capital portfolio companies"),
         "numberOfItems": N,
@@ -498,9 +504,12 @@ def page_portfolio():
   <p class="lead">{_("Backing exceptional founders building the future of B2B technology and AI. From biotech to fintech, these companies are solving real problems with breakthrough innovation.")}</p>
 </section>
 
+<div class="filter" role="group" aria-label="{_('Filter by sector')}" hidden>{chips}</div>
 <ul class="companies" aria-label="{_('Portfolio companies')}">
 {items}
 </ul>
+<script>(function(){{var f=document.querySelector('.filter'),l=document.querySelectorAll('.companies li');f.hidden=false;f.addEventListener('click',function(e){{var b=e.target.closest('button');if(!b)return;
+f.querySelectorAll('button').forEach(function(x){{x.setAttribute('aria-pressed',x===b)}});l.forEach(function(c){{c.hidden=!!b.dataset.filter&&c.dataset.sector!==b.dataset.filter}})}})}})()</script>
 
 """ + cta() + footer()
 

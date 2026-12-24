@@ -54,7 +54,7 @@ def shot(html, out, w, h, scale=1):
 
 def icon_svg(rx):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="{rx}" fill="{NAVY}"/>'
-            f'<g transform="translate(14 13.8) scale(0.12)" fill="#fff"><path d="{P}"/>{SQ}</g></svg>')
+            f'<g transform="translate(14 13.8) scale(0.12)" fill="#fff"><path d="{P}"/>{SQ.replace("<rect ", f'<rect fill="{ORANGE}" ')}</g></svg>')
 
 
 def stacked(color, sub, bg="transparent"):
@@ -94,12 +94,17 @@ def og_html(title, sub):
 <div style="margin-top:28px;font-size:28px;line-height:1.35">{sub}</div></div></div>"""
 
 
+def icons():
+    (A / "favicon.svg").write_text(icon_svg(12))
+    for size, name, rx in [(32, "favicon-32.png", 12), (48, "favicon-48.png", 12), (96, "favicon-96.png", 12), (192, "favicon-192.png", 12), (180, "apple-touch-icon.png", 0), (512, "logo-512.png", 0)]:
+        shot(icon_svg(rx).replace("<svg ", f'<svg width="{size}" height="{size}" style="display:block" '), A / name, size, size)
+    Image.open(A / "favicon-192.png").save(ROOT / "src" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+
+
 def main():
     (A / "og").mkdir(parents=True, exist_ok=True)
     LOGO.mkdir(exist_ok=True)
-    (A / "favicon.svg").write_text(icon_svg(12))
-    for size, name, rx in [(32, "favicon-32.png", 12), (180, "apple-touch-icon.png", 0), (512, "logo-512.png", 0)]:
-        shot(icon_svg(rx).replace("<svg ", f'<svg width="{size}" height="{size}" style="display:block" '), A / name, size, size)
+    icons()
     for k, v in OG.items():
         shot(og_html(*v), A / "og" / f"{k}.png", 1200, 630)
 
