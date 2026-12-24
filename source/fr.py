@@ -80,8 +80,8 @@ def texts(n, email):
 
         "Meet the team": "Voir l'équipe",
         "CEO of Lambda.ai, former CEO of SoftBank International": "CEO de Lambda.ai, ancien CEO de SoftBank International",
-        "Manager of the fund, M&A background": "Gérant du fonds, issu des fusions-acquisitions",
-        "Startup growth, data and operations": "Croissance des startups, data et opérations",
+        "Entrepreneur, tech and AI expertise": "Entrepreneur, spécialiste de la tech et de l'IA",
+        "Consulting and startup growth": "Consulting et croissance des startups",
         "Serial entrepreneur, ~20 patents": "Entrepreneur en série, une vingtaine de brevets",
         "Tech platforms and data products": "Plateformes tech et produits data",
         "Science, regulation and innovation": "Science, réglementation et innovation",

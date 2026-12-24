@@ -93,8 +93,8 @@ TEAM_PA = [
 # One line under each portrait on the home page
 TEAM_SHORT = {
     "Michel Combes": "CEO of Lambda.ai, former CEO of SoftBank International",
-    "Adrien Combes": "Manager of the fund, M&A background",
-    "Thibault Combes": "Startup growth, data and operations",
+    "Adrien Combes": "Entrepreneur, tech and AI expertise",
+    "Thibault Combes": "Consulting and startup growth",
     "Olivier Comets": "Serial entrepreneur, ~20 patents",
     "Antoine Comets": "Tech platforms and data products",
     "Marie-Pierre Comets": "Science, regulation and innovation",
