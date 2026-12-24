@@ -80,7 +80,7 @@ LINKEDIN_PROFILES = {
     "Marie-Pierre Comets": "https://www.linkedin.com/in/marie-pierre-comets-96989457/",
 }
 TEAM_MP = [
-    ("Adrien Combes", "Managing Partner", "adrien-combes", "Adrien runs C Square Capital day to day, from selecting startups to following the portfolio. Background in M&A across TMT, healthcare and fintech, and startup investor since 2021."),
+    ("Adrien Combes", "Managing Partner", "adrien-combes", "Adrien runs C Square Capital day to day, from selecting startups to following the portfolio. Works at Contentsquare on the value that software brings to large companies, after a background in M&A. Also develops gyms in Spain."),
     ("Thibault Combes", "Managing Partner", "thibault-combes", "Startup scaling experience through data, operations, and venture capital. Growth expert with a founder-first approach to early-stage support."),
     ("Olivier Comets", "Managing Partner", "olivier-comets", "Serial entrepreneur with multiple exits and ~20 patents. Deep product thinking and operational pragmatism for early-stage founders."),
 ]
@@ -307,7 +307,7 @@ def head(page, extra_ld=None, extra_head=""):
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v={css_version()}">
 {extra_head}{ld}{analytics()}
 </head>

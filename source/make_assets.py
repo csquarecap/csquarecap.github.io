@@ -26,7 +26,7 @@ def mark(fill, extra=""):
 
 FONTS = f"""@font-face{{font-family:"Libre Caslon Text";src:url("file://{ROOT}/logo-fonts/libre-caslon-text.woff2")}}
 @font-face{{font-family:"Inter";src:url("file://{ROOT}/logo-fonts/inter.woff2");font-weight:400 600}}
-@font-face{{font-family:"Schibsted Grotesk";src:url("file://{A}/fonts/schibsted-grotesk.woff2");font-weight:400 900}}
+@font-face{{font-family:"Manrope";src:url("file://{A}/fonts/manrope.woff2");font-weight:200 800}}
 html,body{{margin:0;padding:0;overflow:hidden}}"""
 
 
@@ -87,7 +87,7 @@ OG = {
 
 
 def og_html(title, sub):
-    return f"""<div style="width:1200px;height:630px;background:#fff;color:{NAVY};position:relative;overflow:hidden;font-family:'Schibsted Grotesk'">
+    return f"""<div style="width:1200px;height:630px;background:#fff;color:{NAVY};position:relative;overflow:hidden;font-family:'Manrope'">
 <svg style="position:absolute;right:80px;top:150px;width:326px" viewBox="0 0 300 304"><path d="{P}" fill="{NAVY}"/><rect x="204" y="104" width="96" height="96" fill="{ORANGE}"/></svg>
 <div style="position:absolute;left:80px;top:72px;font-size:34px;font-weight:700;letter-spacing:-.03em">C Square Capital</div>
 <div style="position:absolute;left:80px;bottom:72px;width:640px"><div style="font-size:84px;line-height:1;font-weight:700;letter-spacing:-.045em">{title}</div>
