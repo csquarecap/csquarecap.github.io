@@ -70,12 +70,12 @@ h3 { font-size: 1.25rem; }
 .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 48px clamp(32px, 5vw, 88px); align-items: center; padding: clamp(16px, 2vw, 32px) var(--gutter) clamp(40px, 4vw, 64px); }
 .hero .lead { margin-top: 20px; max-width: 32em; }
 
-.mosaic { --gap: clamp(2px, .35vw, 5px); position: relative; width: 100%; aspect-ratio: 6 / 7; justify-self: end;
+.mosaic { --gap: clamp(2px, .35vw, 5px); position: relative; width: 100%; aspect-ratio: var(--cols) / var(--rows); justify-self: end;
   max-width: clamp(320px, (100svh - 150px) * 6 / 7, 520px); /* the whole C fits in the window */ }
-.mosaic i, .mosaic a { position: absolute; left: 0; top: 0; width: 16.6667%; height: 14.2857%; padding: var(--gap); }
+.mosaic i, .mosaic a { position: absolute; left: 0; top: 0; width: calc(100% / var(--cols)); height: calc(100% / var(--rows)); padding: var(--gap); }
 .mosaic i::before { content: ""; display: block; height: 100%; border-radius: 14%; background: var(--grey); }
-.mosaic i:nth-child(6)::before { border-top-left-radius: 44%; }
-.mosaic i:nth-child(12)::before { border-bottom-left-radius: 44%; }
+.mosaic .top::before { border-top-left-radius: 44%; }
+.mosaic .bottom::before { border-bottom-left-radius: 44%; }
 .mosaic a { display: grid; place-items: center; }
 .mosaic img { width: 58%; height: 58%; object-fit: contain; }
 .mosaic:hover a, .mosaic:focus-within a { animation-play-state: paused; }
