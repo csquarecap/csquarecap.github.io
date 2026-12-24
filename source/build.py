@@ -481,8 +481,10 @@ def page_index():
 
 def page_portfolio():
     def card(name, sector, desc, url):
-        return (f'  <li id="{slug(name)}" data-sector="{slug(sector)}"><a href="{url}" target="_blank" rel="noopener"><img src="assets/logos/{slug(name)}.webp" alt="" width="320" height="320" loading="lazy">'
-                f'<div><h2>{escape(name)}</h2><p>{escape(_(desc))}</p><span>{escape(_(sector))}</span></div></a></li>')
+        # the logo twice behind the text: a blurred copy for the coloured haze, and the logo itself, faded
+        logo = "".join(f'<img class="{c}" src="assets/logos/{slug(name)}.webp" alt="" width="320" height="320" loading="lazy">' for c in ("haze", "logo"))
+        return (f'  <li id="{slug(name)}" data-sector="{slug(sector)}"><a href="{url}" target="_blank" rel="noopener">{logo}'
+                f'<span>{escape(_(sector))}</span><h2>{escape(name)}</h2><p>{escape(_(desc))}</p></a></li>')
     items = "\n".join(card(*c) for c in PORTFOLIO)
     count = Counter(c[1] for c in PORTFOLIO)
     sectors = sorted(count, key=lambda sec: (-count[sec], _(sec)))
