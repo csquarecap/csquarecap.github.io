@@ -54,7 +54,7 @@ PORTFOLIO = [
     ("LunaBill", "Healthcare & Life Sciences", "AI agents that chase unpaid claims for hospital billing teams", "https://lunabill.com/"),
     ("Mantle", "Industry & Robotics", "The pit crew for deployed machines and robots", "https://www.mantlemachines.com"),
     ("Metorial", "Software Infrastructure & Security", "Open-source gateway connecting AI agents to company tools via MCP", "https://metorial.com"),
-    ("Nebula Security", "Software Infrastructure & Security", "AI security platform that finds and fixes flaws in code and cloud", "https://nebusec.ai"),
+    ("NebuSec", "Software Infrastructure & Security", "AI security platform that finds and fixes flaws in code and cloud", "https://nebusec.ai"),
     ("Phases", "Industry & Robotics", "Robots for electronics assembly, deployed as a managed service", "https://www.phases.ai/"),
     ("Pintours AI", "Travel & Hospitality", "Attraction tickets with a personalized guide included", "https://pintours.com"),
     ("Rapidfolio", "Finance & Legal", "AI back office for fintechs and banks: fraud, KYC and underwriting", "https://rapidfolio.com"),
