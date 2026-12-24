@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+
+# System and tooling
+.DS_Store
+__pycache__/
+node_modules/
+dist/
+build/
+.next/
+
+# Built by source/build.py
+site/
+source/preview/
+*.zip
+ziBHukc5
