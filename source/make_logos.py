@@ -3,7 +3,7 @@
 
 White backgrounds are made transparent so the logo can sit behind the card text;
 logos that fill their whole square keep it, with rounded corners.
-To add a company: drop its logo in logos-src/ named after its slug (e.g. "nebula-security.png"), then run this.
+To add a company: drop its logo in logos-src/ named after its slug (e.g. "pintours-ai.png"), then run this.
 """
 from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw
