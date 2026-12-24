@@ -55,7 +55,7 @@ PORTFOLIO = [
     ("Metorial", "AI Infrastructure", "The open-source MCP integration platform for agentic AI", "https://metorial.com"),
     ("Nebula Security", "Cybersecurity", "AI-native autonomous vulnerability discovery & patching", "https://nebusec.ai"),
     ("Phases", "Robotics", "Robots for electronics assembly, deployed as a managed service", "https://www.phases.ai/"),
-    ("Pintours AI", "Travel", "Personalized local travel guides", "https://pintours.ai"),
+    ("Pintours AI", "Travel", "Personalized local travel guides", "https://pintours.com"),
     ("Rapidfolio", "Fintech", "AI compliance operations for fintechs & banks", "https://rapidfolio.com"),
     ("Skillsync", "Developer Tools", "Publishing platform for AI agent skills", "https://skillsync.com"),
     ("TryNearby", "Restaurants", "Managed local-creator marketing for independent restaurants", "https://trynearby.com"),
@@ -67,8 +67,8 @@ TEAM_CHAIR = {
     "name": "Michel Combes", "role": "Chairman & Founder", "img": "michel-combes",
     "url": "https://en.wikipedia.org/wiki/Michel_Combes", "linkedin": "",
     "bio": [
-        "Former Fortune 500 CEO with over 35 years of executive leadership in telecommunications and technology. Michel is CEO of Lambda and a board member at Philip Morris, after serving as CEO of SoftBank International and leading global companies including Sprint, Altice, Vodafone, and Alcatel-Lucent.",
-        "Michel brings strategic depth, operational excellence, and a lifelong passion for technology and innovation. His experience spans multiple continents, industries, and stages of company growth — from turnarounds to scale-ups to public markets.",
+        "Former Fortune 500 CEO with over 35 years of executive leadership in telecommunications and technology. Michel is CEO of Lambda.ai and a board member at Philip Morris, after serving as CEO of SoftBank International and leading global companies including Sprint, Altice, Vodafone, and Alcatel-Lucent.",
+        "Michel brings strategic depth, operational excellence, and a lifelong passion for technology and innovation. His experience spans multiple continents, industries, and stages of company growth, from turnarounds to scale-ups to public markets.",
     ],
 }
 # LinkedIn profiles: an empty string hides the button
@@ -80,7 +80,7 @@ LINKEDIN_PROFILES = {
     "Marie-Pierre Comets": "https://www.linkedin.com/in/marie-pierre-comets-96989457/",
 }
 TEAM_MP = [
-    ("Adrien Combes", "Managing Partner", "adrien-combes", "M&A background across TMT, healthcare, and fintech. Brings analytical rigor and financial discipline to investment decisions and portfolio support."),
+    ("Adrien Combes", "Managing Partner", "adrien-combes", "Adrien runs C Square Capital day to day, from selecting startups to following the portfolio. Background in M&A across TMT, healthcare and fintech, and startup investor since 2021."),
     ("Thibault Combes", "Managing Partner", "thibault-combes", "Startup scaling experience through data, operations, and venture capital. Growth expert with a founder-first approach to early-stage support."),
     ("Olivier Comets", "Managing Partner", "olivier-comets", "Serial entrepreneur with multiple exits and ~20 patents. Deep product thinking and operational pragmatism for early-stage founders."),
 ]
@@ -88,6 +88,16 @@ TEAM_PA = [
     ("Antoine Comets", "Partner", "antoine-comets", "Experience scaling tech platforms and building data-driven products in global teams. Brings a builder's mindset and data expertise to help founders turn vision into scalable systems."),
     ("Marie-Pierre Comets", "Advisor", "marie-pierre-comets", "Career bridging science, executive roles in regulation, and innovation. Provides strategic oversight and bridges the gap between research, regulation, and entrepreneurship."),
 ]
+
+# One line under each portrait on the home page
+TEAM_SHORT = {
+    "Michel Combes": "CEO of Lambda.ai, former CEO of SoftBank International",
+    "Adrien Combes": "Manager of the fund, M&A background",
+    "Thibault Combes": "Startup growth, data and operations",
+    "Olivier Comets": "Serial entrepreneur, ~20 patents",
+    "Antoine Comets": "Tech platforms and data products",
+    "Marie-Pierre Comets": "Science, regulation and innovation",
+}
 
 N = len(PORTFOLIO)
 YEAR = date.today().year
@@ -121,7 +131,7 @@ META = {
     "our-team": dict(
         path="/our-team", crumb="Our Team",
         title="Team: Michel Combes & Partners | C Square Capital",
-        desc="Meet the operators behind C Square Capital, led by Chairman & Founder Michel Combes, CEO of Lambda and former CEO of SoftBank International.",
+        desc="Meet the operators behind C Square Capital, led by Chairman & Founder Michel Combes, CEO of Lambda.ai and former CEO of SoftBank International.",
     ),
     "contact": dict(
         path="/contact", crumb="Contact",
@@ -155,20 +165,19 @@ def path(page, lang=None):
 # =====================================================================
 # The logo mark: a C with a square (not a rectangle) in its opening. Drawn in a 300 x 304 box.
 MARK_PATH = "M300 0H100A100 100 0 0 0 0 100V204A100 100 0 0 0 100 304H300V249H100A45 45 0 0 1 55 204V100A45 45 0 0 1 100 55H300Z"
-MARK_SQ = '<rect x="204" y="104" width="96" height="96"/>'
+MARK_SQ = '<rect class="sq" x="204" y="104" width="96" height="96"/>'
 MARK_SVG = f'<svg viewBox="0 0 300 304" aria-hidden="true" focusable="false"><path d="{MARK_PATH}"/>{MARK_SQ}</svg>'
 LI_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.83v1.54h.06c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.91 1.3-1.91 2.63V21h-4V9.75Z"/></svg>'
 
 
-def li_button(name, url):
+def li_link(name):
+    url = LINKEDIN_PROFILES.get(name)
     if not url:
         return ""
-    return f'<a class="li-btn" href="{url}" target="_blank" rel="noopener" aria-label="{escape(_("{name} on LinkedIn").format(name=name))}">{LI_ICON}LinkedIn</a>'
+    return f'<a class="more" href="{url}" target="_blank" rel="noopener" aria-label="{escape(_("{name} on LinkedIn").format(name=name))}">LinkedIn</a>'
 
 
 MAIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>'
-EXT_ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>'
-EXT_ICON = '<svg class="ext" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg>'
 
 
 def href(page, lang=None):
@@ -180,7 +189,7 @@ def href(page, lang=None):
     return path(page, lang)
 
 
-NAV = [("index", "Home"), ("portfolio", "Portfolio"), ("our-team", "Our Team"), ("contact", "Contact")]
+NAV = [("portfolio", "Portfolio"), ("our-team", "Our Team"), ("contact", "Contact")]
 
 
 def slug(name):
@@ -244,7 +253,7 @@ def french_redirect(page):
             f"if({in_french}(l||navigator.language||'').slice(0,2)=='fr')location.replace('{path(page, 'fr')}'+location.hash)}})()</script>\n")
 
 
-def head(page, extra_ld=None):
+def head(page, extra_ld=None, extra_head=""):
     m = {"title": _(META[page]["title"]), "desc": _(META[page]["desc"]), "crumb": META[page].get("crumb")}
     url = SITE + path(page)
     og = f"{SITE}/assets/og/{'fr-' if LANG == 'fr' else ''}{'index' if page in ('404', 'legal') else page}.png"
@@ -276,7 +285,7 @@ def head(page, extra_ld=None):
 <meta name="description" content="{escape(m['desc'])}">
 <link rel="canonical" href="{url}">
 {alternates}<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta name="theme-color" content="#13233a">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="C Square Capital">
 <meta property="og:title" content="{escape(m['title'])}">
@@ -298,10 +307,9 @@ def head(page, extra_ld=None):
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/libre-caslon-text.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v={css_version()}">
-{ld}{analytics()}
+{extra_head}{ld}{analytics()}
 </head>
 <body>
 <a class="skip" href="#main">{_("Skip to content")}</a>
@@ -309,7 +317,7 @@ def head(page, extra_ld=None):
 
 
 def brand():
-    return f'<a class="brand" href="{href("index")}" aria-label="{_('C Square Capital, home')}">{MARK_SVG}<span class="brand-name"><b>C Square</b><small>CAPITAL</small></span></a>'
+    return f'<a class="brand" href="{href("index")}" aria-label="{_('C Square Capital, home')}">{MARK_SVG}<span>C Square Capital</span></a>'
 
 
 CURRENT = ' aria-current="page"'
@@ -327,161 +335,134 @@ def header(page):
     links = "".join(
         f'<a href="{href(p)}"{CURRENT if p == page else ""}>{_(label)}</a>' for p, label in NAV
     )
-    return f"""<header class="site-header"><div class="wrap">{brand()}<nav class="nav" aria-label="{_('Main')}">{links}{lang_switch(page)}</nav></div></header>
+    return f"""<header class="site-header">{brand()}<nav class="nav" aria-label="{_('Main')}">{links}{lang_switch(page)}<a class="btn" href="mailto:{EMAIL}">{_("Send your deck")}</a></nav></header>
 <main id="main">
 """
 
 
 def footer():
-    explore = "".join(f'<li><a href="{href(p)}">{_(label)}</a></li>' for p, label in NAV)
     return f"""</main>
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>{brand()}<p class="about">{_("Paris-based family office backing ambitious B2B technology and AI founders from pre-seed to Series A.")}</p></div>
-      <div><h2>{_("Explore")}</h2><ul>{explore}</ul></div>
-      <div><h2>{_("Get in Touch")}</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li></ul></div>
-    </div>
-    <div class="footer-base">
-      <p>© {YEAR} C Square Capital. {_("All rights reserved.")}</p>
-      <ul><li><a href="{href('legal')}">{_("Legal Notice & Privacy").replace("&", "&amp;")}</a></li><li>{_("Family Office")}</li><li>{_("Global Reach")}</li><li>{_("Early Stage")}</li></ul>
-    </div>
-  </div>
+  <p>{MARK_SVG}© {YEAR} C Square Capital</p>
+  <ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{LINKEDIN}" rel="noopener" target="_blank">LinkedIn</a></li><li><a href="{href('legal')}">{_("Legal Notice & Privacy").replace("&", "&amp;")}</a></li></ul>
 </footer>
 </body>
 </html>
 """
 
 
-def cta(title, text, label):
-    return f"""<section class="cta" aria-labelledby="cta-title">
-  <div class="wrap">
-    <div class="cta-card">
-      {corner_mark()}
-      <div><h2 id="cta-title">{_(title)}</h2><p>{_(text)}</p></div>
-      <a class="btn btn-primary" href="{href('contact')}">{_(label)}{EXT_ARROW}</a>
-    </div>
-  </div>
+def cta():
+    return f"""<section class="section cta" aria-labelledby="cta-title">
+  <div><h2 id="cta-title">{_("Ready to scale together?")}</h2><p>{_("We reply within 2-3 business days")}</p></div>
+  <a class="btn" href="mailto:{EMAIL}">{EMAIL}</a>
 </section>
 """
 
 
-def corner_mark():
-    return f'<svg class="corner" viewBox="0 0 300 304" aria-hidden="true"><path class="frame" d="{MARK_PATH}"/><rect class="square" x="204" y="104" width="96" height="96"/></svg>'
+# =====================================================================
+# HOME PAGE MOSAIC: the logos form the C of the C Square mark and move along it
+# =====================================================================
+# 7 rows of 6 cells. The path goes around the outer lane of the C, then back along the inner one: a closed loop.
+MOSAIC = ([(1, c) for c in range(6, 0, -1)] + [(r, 1) for r in range(2, 8)] + [(7, c) for c in range(2, 7)]
+          + [(6, c) for c in range(6, 1, -1)] + [(r, 2) for r in range(5, 1, -1)] + [(2, c) for c in range(3, 7)])
+STEP = 3  # seconds a logo spends on each cell
+
+
+def cell(r, c):
+    return f"transform:translate({(c - 1) * 100}%,{(r - 1) * 100}%)"
+
+
+def mosaic_css():
+    """One animation shared by all the logos: each one starts at its own place on the path."""
+    k = len(MOSAIC)
+    if N != k:
+        raise SystemExit(f"The C on the home page has {k} cells and the portfolio {N} companies: adapt MOSAIC in build.py")
+    steps = "".join(f"{i / k * 100:.3f}%,{(i + .72) / k * 100:.3f}%{{{cell(*rc)}}}" for i, rc in enumerate(MOSAIC))
+    return f"<style>@keyframes along-c{{{steps}100%{{{cell(*MOSAIC[0])}}}}}.mosaic a{{animation:along-c {k * STEP}s linear infinite}}</style>\n"
+
+
+def mosaic():
+    tiles = "".join(f'<i style="{cell(*rc)}"></i>' for rc in MOSAIC)
+    logos = "".join(
+        f'<a href="{url}" target="_blank" rel="noopener" aria-label="{escape(name)}" data-d="{escape(_(desc))}" style="{cell(*rc)};animation-delay:-{i * STEP}s">'
+        f'<img src="assets/logos/{slug(name)}.webp" alt="" width="320" height="320"></a>'
+        for i, ((name, _s, desc, url), rc) in enumerate(zip(PORTFOLIO, MOSAIC)))
+    return f"""<div class="mosaic"><div aria-hidden="true">{tiles}</div>{logos}<b class="square" aria-hidden="true"></b><p class="caption" aria-hidden="true"><strong></strong><span></span></p></div>
+<script>(function(){{var m=document.querySelector('.mosaic'),c=m.querySelector('.caption');function set(a){{c.firstChild.textContent=a?a.getAttribute('aria-label'):'';c.lastChild.textContent=a?a.dataset.d:''}}
+['mouseover','focusin'].forEach(function(e){{m.addEventListener(e,function(x){{var a=x.target.closest('a');if(a)set(a)}})}});m.addEventListener('mouseleave',function(){{set()}});m.addEventListener('focusout',function(){{set()}})}})()</script>"""
 
 
 # =====================================================================
 # PAGES
 # =====================================================================
+def cards(items):
+    return "".join(f"<li><h3>{_(t)}</h3><p>{_(d)}</p></li>" for t, d in items)
+
+
 def page_index():
-    logos = "".join(
-        f'<li><a href="{href("portfolio")}#{slug(n)}"><img src="assets/logos/{slug(n)}.webp" alt="" width="320" height="320" loading="lazy"><span>{escape(n)}</span></a></li>'
-        for n, _, _, _ in PORTFOLIO
-    )
     faq = "\n".join(f'      <details{" open" if i == 0 else ""}><summary>{escape(_(q))}</summary><p>{escape(_(a))}</p></details>' for i, (q, a) in enumerate(FAQ))
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": _(q), "acceptedAnswer": {"@type": "Answer", "text": _(a)}} for q, a in FAQ]}
-    return head("index", [faq_ld]) + header("index") + f"""
+    thesis = [
+        ("Check Size", "€10K - €50K", "Initial investment per company"),
+        ("Stage", "Pre-seed to Series A", "Early-stage focus with follow-on capacity"),
+        ("Geography", "Global", "Location agnostic, talent first"),
+        ("Sectors", "B2B Tech &amp; AI", "Focus on enterprise software, biotech, fintech, infrastructure"),
+    ]
+    look = [
+        ("Builder Mindset", "Founders with the courage and resilience to build from scratch, who see problems as opportunities."),
+        ("Real-World Impact", "Technology companies solving genuine pain points for businesses, not solutions searching for problems."),
+        ("Coachable Ambition", "Teams that dream big but stay grounded, value honest feedback, and iterate quickly."),
+    ]
+    more = [
+        ("Operational Expertise", "35+ years scaling telecoms, tech, and industrial companies. We've sat in your seat, from CEO to board member across multiple continents."),
+        ("Strategic Network", "Direct access to decision-makers across telecommunications, enterprise software, pharma, and infrastructure. Warm intros that open doors."),
+        ("Patient Capital", "Family office structure means no fund timelines, no pressure for premature exits. We move at the pace your business requires."),
+    ]
+    spec = "".join(f"<div><dt>{_(t)}</dt><dd><strong>{_(v)}</strong>{_(d)}</dd></div>" for t, v, d in thesis)
+    team = [(TEAM_CHAIR["name"], TEAM_CHAIR["img"])] + [(n, img) for n, _r, img, _b in TEAM_MP + TEAM_PA]
+    faces = "".join(f'<li><img src="assets/team/{img}.webp" alt="" width="480" height="480" loading="lazy"><strong>{n}</strong><span>{escape(_(TEAM_SHORT[n]))}</span></li>' for n, img in team)
+    return head("index", [faq_ld], mosaic_css()) + header("index") + f"""
 <section class="hero" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-copy">
-      <p class="eyebrow">{_("Paris-based family office · Pre-seed to Series A")}</p>
-      <h1 id="hero-title"><span>{_("Smart Capital")}</span> <span>{_("from Builders")}</span></h1>
-      <p class="hero-lead">{_("C Square Capital brings capital and hands-on operating experience to ambitious B2B technology and AI founders, from pre-seed to Series A.")}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="{href('portfolio')}">{_("View Portfolio")}</a>
-        <a class="btn btn-ghost" href="{href('contact')}">{_("Get in Touch")}</a>
-      </div>
-    </div>
-    <div class="hero-mark" aria-hidden="true">
-      <svg viewBox="-2 -2 304 308"><path class="solid" d="{MARK_PATH}"/><path class="frame" d="{MARK_PATH}"/><rect class="square" x="204" y="104" width="96" height="96"/></svg>
-    </div>
+  <div>
+    <h1 id="hero-title">{_("Smart Capital")} {_("from Builders")}</h1>
+    <p class="lead">{_("C Square Capital brings capital and hands-on operating experience to ambitious B2B technology and AI founders, from pre-seed to Series A.")}</p>
+    <div class="actions"><a class="btn" href="mailto:{EMAIL}">{_("Send your deck")}</a><a class="btn btn-light" href="{href('portfolio')}">{_("View Portfolio")}</a></div>
   </div>
-  <div class="stats"><div class="wrap"><dl>
-    <div><dt>{_("Companies")}</dt><dd>{N}</dd></div>
-    <div><dt>{_("Partners")}</dt><dd>6</dd></div>
-    <div><dt>{_("Founded")}</dt><dd>2025</dd></div>
-  </dl></div></div>
+  {mosaic()}
 </section>
 
-<section class="section" aria-labelledby="philosophy">
-  <div class="wrap">
-    <div class="split">
-      <div><p class="eyebrow">{_("Who we are")}</p><h2 class="h2" id="philosophy">{_("Investment Philosophy")}</h2></div>
-      <p class="lead">{_("Founded in 2025 by the Combes and Comets families, we bring our experience as operators in technology, finance, pharmaceuticals, and infrastructure to early-stage B2B technology and AI companies.")}</p>
-    </div>
-    <div class="criteria">
-      <h3 class="eyebrow">{_("What We Look For")}</h3>
-      <ul>
-        <li><span class="num">01</span><h4>{_("Builder Mindset")}</h4><p>{_("Founders with the courage and resilience to build from scratch, who see problems as opportunities.")}</p></li>
-        <li><span class="num">02</span><h4>{_("Real-World Impact")}</h4><p>{_("Technology companies solving genuine pain points for businesses, not solutions searching for problems.")}</p></li>
-        <li><span class="num">03</span><h4>{_("Coachable Ambition")}</h4><p>{_("Teams that dream big but stay grounded, value honest feedback, and iterate quickly.")}</p></li>
-      </ul>
-    </div>
-  </div>
+<section class="section section-grey" aria-label="{_('Investment Thesis')}">
+  <p class="statement">{_("Founded in 2025 by the Combes and Comets families, we bring our experience as operators in technology, finance, pharmaceuticals, and infrastructure to early-stage B2B technology and AI companies.")}</p>
+  <dl class="spec">{spec}</dl>
 </section>
 
-<section class="section section-white" aria-labelledby="thesis">
-  <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">{_("How we invest")}</p><h2 class="h2" id="thesis">{_("Investment Thesis")}</h2></div>
-    <dl class="spec">
-      <div><dt>{_("Check Size")}</dt><dd><strong>{_("€10K - €50K")}</strong><span>{_("Initial investment per company")}</span></dd></div>
-      <div><dt>{_("Stage")}</dt><dd><strong>{_("Pre-seed to Series A")}</strong><span>{_("Early-stage focus with follow-on capacity")}</span></dd></div>
-      <div><dt>{_("Geography")}</dt><dd><strong>{_("Global")}</strong><span>{_("Location agnostic, talent first")}</span></dd></div>
-      <div><dt>{_("Sectors")}</dt><dd><strong>{_("B2B Tech &amp; AI")}</strong><span>{_("Focus on enterprise software, biotech, fintech, infrastructure")}</span></dd></div>
-    </dl>
-  </div>
-</section>
-
-<section class="section" aria-labelledby="backed">
-  <div class="wrap">
-    <div class="backed-head">
-      <div><p class="eyebrow">{_("Portfolio")}</p><h2 class="h2" id="backed">{_(f"{N} Companies Backed")}</h2></div>
-      <a class="more" href="{href('portfolio')}">{_("View the full portfolio")}{EXT_ARROW}</a>
-    </div>
-    <ul class="logos">{logos}</ul>
-  </div>
+<section class="section" aria-labelledby="look">
+  <h2 id="look">{_("What We Look For")}</h2>
+  <ul class="three">{cards(look)}</ul>
 </section>
 
 <section class="section section-navy" aria-labelledby="capital">
-  {corner_mark()}
-  <div class="wrap">
-    <div class="pillars-head">
-      <div><p class="eyebrow">{_("Beyond the check")}</p><h2 class="h2" id="capital">{_("More Than Just Capital")}</h2></div>
-      <p>{_("We are operators first, investors second. Our value extends far beyond the check.")}</p>
-    </div>
-    <ul class="pillars">
-      <li><span class="note">{_("Proven Track Record")}</span><h3>{_("Operational Expertise")}</h3><p>{_("35+ years scaling telecoms, tech, and industrial companies. We've sat in your seat — from CEO to board member across multiple continents.")}</p></li>
-      <li><span class="note">{_("Global Reach")}</span><h3>{_("Strategic Network")}</h3><p>{_("Direct access to decision-makers across telecommunications, enterprise software, pharma, and infrastructure. Warm intros that open doors.")}</p></li>
-      <li><span class="note">{_("Long-term Partners")}</span><h3>{_("Patient Capital")}</h3><p>{_("Family office structure means no fund timelines, no pressure for premature exits. We move at the pace your business requires.")}</p></li>
-    </ul>
-  </div>
+  <h2 id="capital">{_("More Than Just Capital")}</h2>
+  <ul class="three">{cards(more)}</ul>
+  <ul class="faces">{faces}</ul>
+  <a class="more" href="{href('our-team')}">{_("Meet the team")}</a>
 </section>
 
-<section class="section section-white" aria-labelledby="faq">
-  <div class="wrap faq-wrap">
-    <div class="sec-head"><p class="eyebrow">FAQ</p><h2 class="h2" id="faq">{_("Questions Founders Ask")}</h2></div>
-    <div class="faq">
+<section class="section faq" aria-labelledby="faq">
+  <h2 id="faq">{_("Questions Founders Ask")}</h2>
+  <div>
 {faq}
-    </div>
   </div>
 </section>
 
-""" + cta("Ready to scale together?", f"Join {N} companies already backed by C Square Capital.", "Start a Conversation") + footer()
+""" + cta() + footer()
 
 
 def page_portfolio():
     def card(name, sector, desc, url):
-        logo = f"assets/logos/{slug(name)}.webp"
-        if (ROOT / "src" / logo).exists():
-            # the same file twice: a blurred copy for the coloured haze, and the logo itself, faded
-            mark = (f'<span class="mark" aria-hidden="true"><img class="smoke" src="{logo}" alt="" width="320" height="320" loading="lazy">'
-                    f'<img class="logo" src="{logo}" alt="" width="320" height="320" loading="lazy"></span>')
-        else:
-            mark = f'<span class="mark mono" aria-hidden="true">{escape(name[0].upper())}</span>'
-        return (f'      <li id="{slug(name)}"><a href="{url}" target="_blank" rel="noopener">{mark}'
-                f'<span class="sector">{escape(_(sector))}</span><h2>{escape(name)}</h2><p>{escape(_(desc))}</p>'
-                f'<span class="visit">{_("Visit website")}{EXT_ICON}</span></a></li>')
+        return (f'  <li id="{slug(name)}"><a href="{url}" target="_blank" rel="noopener"><img src="assets/logos/{slug(name)}.webp" alt="" width="320" height="320" loading="lazy">'
+                f'<div><h2>{escape(name)}</h2><p>{escape(_(desc))}</p><span>{escape(_(sector))}</span></div></a></li>')
     items = "\n".join(card(*c) for c in PORTFOLIO)
     ld = {
         "@context": "https://schema.org", "@type": "ItemList", "name": _("C Square Capital portfolio companies"),
@@ -494,109 +475,63 @@ def page_portfolio():
         ],
     }
     return head("portfolio", [ld]) + header("portfolio") + f"""
-<section class="page-head" aria-labelledby="page-title">
-  <div class="wrap">
-    <p class="eyebrow">{_("Portfolio")}</p>
-    <h1 id="page-title">{_("Portfolio Companies")}</h1>
-    <p>{_("Backing exceptional founders building the future of B2B technology and AI. From biotech to fintech, these companies are solving real problems with breakthrough innovation.")}</p>
-    <p class="count"><b>{N}</b> {_("Active Investments")}</p>
-  </div>
+<section class="page-head">
+  <h1>{_(f"{N} Companies Backed")}</h1>
+  <p class="lead">{_("Backing exceptional founders building the future of B2B technology and AI. From biotech to fintech, these companies are solving real problems with breakthrough innovation.")}</p>
 </section>
 
-<section class="section section-white" aria-label="{_('Portfolio companies')}">
-  <div class="wrap">
-    <ul class="companies">
+<ul class="companies" aria-label="{_('Portfolio companies')}">
 {items}
-    </ul>
-  </div>
-</section>
+</ul>
 
-""" + cta("Want to join our portfolio?", "We're actively looking for ambitious founders building B2B technology and AI companies at the pre-seed to Series A stage.", "Get in Touch") + footer()
+""" + cta() + footer()
 
 
-def person(name, role, img, bio):
-    return f"""<li class="person" id="{slug(name)}"><img src="assets/team/{img}.webp" alt="{escape(_("{name}, {role} at C Square Capital").format(name=name, role=_(role)))}" width="480" height="480" loading="lazy">
-<h3>{escape(name)}</h3><span class="role">{escape(_(role))}</span><p>{escape(_(bio))}</p>{li_button(name, LINKEDIN_PROFILES.get(name, ""))}</li>"""
+def person(name, role, img, bio, link):
+    paragraphs = "".join(f"<p>{escape(_(b))}</p>" for b in bio)
+    return f"""  <li id="{slug(name)}"><img src="assets/team/{img}.webp" alt="{escape(_("{name}, {role} at C Square Capital").format(name=name, role=_(role)))}" width="480" height="480">
+    <div><h2>{escape(name)}</h2><span class="role">{escape(_(role))}</span>{paragraphs}{link}</div></li>"""
 
 
 def page_team():
     c = TEAM_CHAIR
-    mp = "\n".join(person(*p) for p in TEAM_MP)
-    pa = "\n".join(person(*p) for p in TEAM_PA)
+    wikipedia = f'<a class="more" href="{FR_WIKIPEDIA if LANG == "fr" else c["url"]}" target="_blank" rel="noopener">{_("View profile on Wikipedia")}</a>'
+    people = [person(c["name"], c["role"], c["img"], c["bio"], wikipedia)]
+    people += [person(n, r, img, [bio], li_link(n)) for n, r, img, bio in TEAM_MP + TEAM_PA]
     ld = {"@context": "https://schema.org", "@type": "Organization", "@id": f"{SITE}/#org", "name": "C Square Capital", "employee": team_people()}
     return head("our-team", [ld]) + header("our-team") + f"""
-<section class="page-head" aria-labelledby="page-title">
-  <div class="wrap">
-    <p class="eyebrow">{_("Our team")}</p>
-    <h1 id="page-title">{_("Meet the Team")}</h1>
-    <p>{_("Founders, operators, and industry veterans who've built, scaled, and exited companies across telecommunications, technology, pharmaceuticals, and infrastructure. We bring battle-tested experience to every partnership.")}</p>
-  </div>
+<section class="page-head">
+  <h1>{_("Meet the Team")}</h1>
+  <p class="lead">{_("Founders, operators, and industry veterans who've built, scaled, and exited companies across telecommunications, technology, pharmaceuticals, and infrastructure. We bring battle-tested experience to every partnership.")}</p>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="chair" id="{slug(c['name'])}">
-      <figure><img src="assets/team/{c['img']}.webp" alt="{escape(_("{name}, {role} at C Square Capital").format(name=c['name'], role=_(c['role'])))}" width="480" height="480" fetchpriority="high"></figure>
-      <div class="chair-body">
-        <span class="role">{escape(_(c['role']))}</span>
-        <h2>{c['name']}</h2>
-        <p class="first">{escape(_(c['bio'][0]))}</p>
-        <p>{escape(_(c['bio'][1]))}</p>
-        <div class="chair-actions">
-          <a class="li-btn" href="{FR_WIKIPEDIA if LANG == 'fr' else c['url']}" target="_blank" rel="noopener">{_("View profile on Wikipedia")}</a>
-          {li_button(c['name'], c['linkedin'])}
-        </div>
-      </div>
-    </div>
+<ul class="people">
+{chr(10).join(people)}
+</ul>
 
-    <div class="group">
-      <h2>{_("Managing Partners")}</h2>
-      <ul class="people">{mp}</ul>
-    </div>
-    <div class="group">
-      <h2>{_("Partner &amp; Advisor")}</h2>
-      <ul class="people two">{pa}</ul>
-    </div>
-  </div>
-</section>
-""" + footer()
+""" + cta() + footer()
 
 
 def page_contact():
     items = [
         ("The Problem", "What pain point are you solving? Why now?"),
         ("Your Solution", "How does your product uniquely address this problem?"),
-        ("Traction", "Revenue, users, partnerships — share what you've achieved so far"),
+        ("Traction", "Revenue, users, partnerships: share what you've achieved so far"),
         ("The Team", "Who's building this? What makes your team special?"),
         ("The Ask", "How much are you raising? What terms?"),
     ]
-    lis = "\n".join(f"<li><h3>{_(t)}</h3><p>{_(d)}</p></li>" for t, d in items)
     return head("contact") + header("contact") + f"""
-<section class="page-head page-head-contact" aria-labelledby="page-title">
-  {corner_mark()}
-  <div class="wrap">
-    <p class="eyebrow">{_("Contact")}</p>
-    <h1 id="page-title"><span>{_("Let's Build")}</span> <span>{_("Together")}</span></h1>
-    <p>{_("Whether you're raising your first round or looking for strategic partners who've been in your shoes, we'd love to hear from you.")}</p>
-  </div>
+<section class="page-head">
+  <h1>{_("Let's Build")} {_("Together")}</h1>
+  <p class="lead">{_("Whether you're raising your first round or looking for strategic partners who've been in your shoes, we'd love to hear from you.")}</p>
+  <div class="actions"><a class="btn" href="mailto:{EMAIL}">{MAIL_ICON}{EMAIL}</a><a class="btn btn-light" href="{LINKEDIN}" target="_blank" rel="noopener">{LI_ICON}{_("Follow us on LinkedIn")}</a></div>
+  <p class="note">{_("We reply within 2-3 business days")}</p>
 </section>
 
-<section class="section channels-section" aria-label="{_('How to reach us')}">
-  <div class="wrap">
-    <div class="channels">
-      <a class="channel" href="mailto:{EMAIL}"><span class="icon">{MAIL_ICON}</span><span class="label">{_("Email us")}</span><strong>{EMAIL}</strong><p>{_("Best for pitch decks and detailed inquiries")}</p><span class="go">{_("Send your deck")}{EXT_ARROW}</span></a>
-      <a class="channel" href="{LINKEDIN}" target="_blank" rel="noopener"><span class="icon">{LI_ICON}</span><span class="label">{_("Connect on LinkedIn")}</span><strong>@csquarecap</strong><p>{_("Follow our portfolio updates and announcements")}</p><span class="go">{_("Follow C Square Capital")}{EXT_ARROW}</span></a>
-    </div>
-    <ul class="facts"><li><b>{_("2-3 business days")}</b>{_("Response time")}</li><li><b>Paris</b>{_("Based in Paris, investing globally")}</li><li><b>{_("€10K - €50K")}</b>{_("Initial check, pre-seed to Series A")}</li></ul>
-  </div>
-</section>
-
-<section class="section section-white" aria-labelledby="include">
-  <div class="wrap">
-    <div class="sec-head"><p class="eyebrow">{_("Your pitch")}</p><h2 class="h2" id="include">{_("What to Include")}</h2></div>
-    <ol class="include">{lis}</ol>
-    <div class="early">{corner_mark()}<p><strong>{_("Not raising yet?")}</strong> {_("We're always happy to meet interesting founders early. Building relationships takes time, and we invest in people first.")}</p></div>
-  </div>
+<section class="section section-grey" aria-labelledby="include">
+  <h2 id="include">{_("What to Include")}</h2>
+  <ul class="include">{cards(items)}</ul>
+  <p class="lead"><strong>{_("Not raising yet?")}</strong> {_("We're always happy to meet interesting founders early. Building relationships takes time, and we invest in people first.")}</p>
 </section>
 """ + footer()
 
@@ -618,21 +553,17 @@ def page_legal():
     ]
     blocks = "".join(f"<h3>{_(t)}</h3><p>{_(p)}</p>" for t, p in privacy)
     return head("legal") + header("legal") + f"""
-<section class="page-head" aria-labelledby="page-title">
-  <div class="wrap">
-    <h1 id="page-title">{_("Legal Notice & Privacy").replace("&", "&amp;")}</h1>
-  </div>
+<section class="page-head">
+  <h1>{_("Legal Notice & Privacy").replace("&", "&amp;")}</h1>
 </section>
 
-<section class="section section-white">
-  <div class="wrap legal">
-    <h2 class="h2">{_("Publisher")}</h2>
+<section class="legal">
+    <h2>{_("Publisher")}</h2>
     <dl>{rows}</dl>
-    <h2 class="h2">{_("Hosting")}</h2>
+    <h2>{_("Hosting")}</h2>
     <p>{HOST}</p>
-    <h2 class="h2">{_("Privacy")}</h2>
+    <h2>{_("Privacy")}</h2>
     {blocks}
-  </div>
 </section>
 """ + footer()
 
@@ -641,11 +572,14 @@ def page_404():
     h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', head("404"))
     h = re.sub(r'<link rel="canonical"[^>]*>\n', '', h)
     return h + header("") + f"""
-<section class="page-head"><div class="wrap">
-  <h1>{_("Page not found")}</h1>
-  <p>{_("This page doesn't exist or has moved.")}</p>
-  <div class="hero-actions"><a class="btn btn-primary" href="{href('index')}">{_("Go to the home page")}</a><a class="btn btn-ghost" href="{href('portfolio')}">{_("View Portfolio")}</a></div>
-</div></section>
+<section class="page-head not-found">
+  <div>
+    <h1>{_("Page not found")}</h1>
+    <p class="lead">{_("This page doesn't exist or has moved.")}</p>
+    <div class="actions"><a class="btn" href="{href('index')}">{_("Go to the home page")}</a><a class="btn btn-light" href="{href('portfolio')}">{_("View Portfolio")}</a></div>
+  </div>
+  {MARK_SVG}
+</section>
 """ + footer()
 
 
@@ -673,6 +607,10 @@ def build_pages(lang):
     pages = {"index": page_index(), "portfolio": page_portfolio(), "our-team": page_team(), "contact": page_contact(), "legal": page_legal(), "404": page_404()}
     for name, html in pages.items():
         html = re.sub(r'\.(</p>|</dd>)', r'\1', html)  # no full stop at the end of paragraphs
+        top, body = html.split("<body>")  # never break a line inside these names
+        for words in ["C Square Capital", "série A", "Series A"]:
+            body = re.sub(f">[^<]*{words}[^<]*<", lambda m: m[0].replace(words, words.replace(" ", "\u00a0")), body)
+        html = f"{top}<body>{body}"
         if MODE != "preview":  # root-relative asset paths so every URL (incl. 404s) resolves
             html = html.replace('href="assets/', 'href="/assets/').replace('src="assets/', 'src="/assets/')
         else:  # preview: home page body-only (the preview host adds its own document shell)
