@@ -112,13 +112,15 @@ h3 { font-size: 1.25rem; }
 .filter span { margin-left: 4px; opacity: .65; }
 .companies { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; padding: 0 var(--gutter) var(--space); }
 .companies li { scroll-margin-top: 24px; }
-.companies a { display: flex; flex-direction: column; gap: 20px; height: 100%; padding: 20px; border-radius: 14px; background: var(--grey); text-decoration: none; transition: background-color .15s; }
-.companies a:hover { background: var(--grey-dark); }
-.companies img { width: 52px; height: 52px; object-fit: contain; flex: none; }
-.companies div { display: flex; flex-direction: column; flex: 1; }
-.companies h2 { font-size: 1.1875rem; line-height: 1.15; letter-spacing: -0.015em; }
-.companies p { margin-top: 6px; font-size: 0.9375rem; line-height: 1.4; }
-.companies span { margin-top: auto; padding-top: 14px; font-size: 0.875rem; color: var(--slate); }
+.companies a { position: relative; isolation: isolate; overflow: hidden; display: block; height: 100%; min-height: 236px; padding: 20px; border-radius: 14px; background: #f6f8fb; text-decoration: none; }
+.companies span { display: block; margin-bottom: 8px; font-size: 0.8125rem; color: var(--slate); }
+.companies h2 { font-size: 1.375rem; line-height: 1.15; letter-spacing: -0.015em; }
+.companies p { margin-top: 6px; max-width: 22em; font-size: 0.9375rem; line-height: 1.4; }
+.companies img { position: absolute; z-index: -1; max-width: none; object-fit: contain; pointer-events: none; transition: opacity .3s, transform .3s; }
+.companies .logo { right: -26px; bottom: -34px; width: 168px; height: 168px; opacity: .17; }
+.companies .haze { right: -80px; bottom: -90px; width: 290px; height: 290px; filter: blur(38px) saturate(1.6); opacity: .2; }
+.companies a:hover .logo, .companies a:focus-visible .logo { opacity: 1; transform: translate(-10px, -16px) scale(.55); transform-origin: 72% 70%; }
+.companies a:hover .haze, .companies a:focus-visible .haze { opacity: .28; }
 
 /* ---------- Team ---------- */
 .people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 52px 64px; padding: 0 var(--gutter) var(--space); }
@@ -153,8 +155,8 @@ h3 { font-size: 1.25rem; }
   .nav .lang { margin-left: auto; }
   .filter { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 20px; }
   .filter button { flex: none; }
-  .companies a { flex-direction: row; gap: 16px; padding: 16px; }
-  .companies img { width: 48px; height: 48px; }
+  .companies a { min-height: 190px; }
+  .companies .logo { width: 140px; height: 140px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
