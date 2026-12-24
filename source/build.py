@@ -668,6 +668,9 @@ def sitemap():
             + "\n".join(urls) + "\n</urlset>\n")
 
 
+GOOGLE_VERIFICATION = "google27788e87d2e4bcef.html"
+
+
 def llms_txt():
     """Plain-text summary for AI assistants and agents that read the site."""
     global LANG
@@ -708,6 +711,8 @@ def main():
         (OUT / "sitemap.xml").write_text(sitemap())
         (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
         (OUT / "llms.txt").write_text(llms_txt())
+        # Preuve de propriété pour Google Search Console (adrien@csquarecap.com) : ne pas supprimer.
+        (OUT / GOOGLE_VERIFICATION).write_text(f"google-site-verification: {GOOGLE_VERIFICATION}")
         for old, to in REDIRECTS.items():
             (OUT / f"{old}.html").write_text(redirect_page(to))
     print(f"built {OUT}")
