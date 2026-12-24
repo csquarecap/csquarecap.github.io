@@ -42,7 +42,7 @@ Le site existe en anglais (à la racine) et en français (sous `/fr/`), avec un 
 ### Ajouter une société au portefeuille
 
 1. Ajoutez une ligne dans `PORTFOLIO` : nom, secteur, description, site web, et la traduction du secteur et de la description dans `fr.py`.
-2. Déposez son logo en couleur dans `source/logos-src/`, nommé comme la société en minuscules avec des tirets (par exemple `nebula-security.png`).
+2. Déposez son logo en couleur dans `source/logos-src/`, nommé comme la société en minuscules avec des tirets (par exemple `pintours-ai.png`).
 3. Lancez `python3 make_logos.py` (nécessite Pillow : `pip install pillow`), puis `python3 build.py`.
 
 Sans logo, la carte affiche l'initiale de la société.

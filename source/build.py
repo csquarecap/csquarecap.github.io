@@ -127,7 +127,7 @@ META = {
     "portfolio": dict(
         path="/portfolio", crumb="Portfolio",
         title=f"Portfolio: {N} B2B Tech & AI Startups | C Square Capital",
-        desc=f"The {N} B2B technology and AI startups backed by C Square Capital, including Brickwise, Karumi, Amera, LunaBill, Autoresearch, Metorial, Nebula Security and Zaplar.",
+        desc=f"The {N} B2B technology and AI startups backed by C Square Capital, including Brickwise, Karumi, Amera, LunaBill, Autoresearch, Metorial, NebuSec and Zaplar.",
     ),
     "our-team": dict(
         path="/our-team", crumb="Our Team",
